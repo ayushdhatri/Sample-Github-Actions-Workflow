@@ -1,0 +1,17 @@
+name: "Print on new commit"
+
+on:
+   push:
+    branches:
+        - '**'
+jobs:
+    print_on_new_commit:
+        runs-on: ubuntu-latest
+        steps:
+          - name: "Print new commit"
+            run: echo "new commit added"
+    
+
+
+
+        
