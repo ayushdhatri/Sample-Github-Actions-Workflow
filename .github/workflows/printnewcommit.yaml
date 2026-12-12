@@ -1,9 +1,14 @@
 name: "Print on new commit"
 
 on:
-   push:
-    branches:
+    push:
+      branches:
         - '**'
+        - main
+    
+    workflow_dispatch:
+    
+
 jobs:
     print_on_new_commit:
         runs-on: ubuntu-latest
