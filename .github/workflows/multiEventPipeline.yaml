@@ -8,6 +8,8 @@ on:
     pull_request:
         branches:
             - main
+        types:
+            - closed
 
 jobs:
     on-push: #Job name
@@ -17,6 +19,13 @@ jobs:
             - name: "Running on master push" #Step 1
               run: echo "Running on master push"
     
+    on-pull-request-closed:
+        if: github.event_name == 'pull_request' && github.action == 'closed'
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Running on pull-request-on-closed"
+              run: echo "Pull request is closed. Initiating a new automation"
+
     on-pull-request:
         if: github.event_name == 'pull_request'
         runs-on: ubuntu-latest
